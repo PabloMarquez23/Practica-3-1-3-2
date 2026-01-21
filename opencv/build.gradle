@@ -1,0 +1,38 @@
+apply plugin: 'com.android.library'
+
+android {
+    namespace "org.opencv"
+    compileSdkVersion 34
+
+    defaultConfig {
+        minSdkVersion 24
+        targetSdkVersion 34
+    }
+
+    // 👇 CLAVE: solo compilar lo que realmente necesitas
+    sourceSets {
+        main {
+            java {
+                srcDirs = [
+                        'java/src/org/opencv/core',
+                        'java/src/org/opencv/android',
+                        'java/src/org/opencv/utils'
+                ]
+            }
+            jniLibs.srcDirs = ['native/libs']
+            manifest.srcFile 'java/AndroidManifest.xml'
+        }
+    }
+
+    // Evita problemas de BuildConfig
+    buildFeatures {
+        buildConfig = true
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+}
+
+dependencies { }
